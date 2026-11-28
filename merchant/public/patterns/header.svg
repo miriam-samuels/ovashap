@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="572.031" height="488.133" viewBox="0 0 572.031 488.133" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Header pattern" clip-path="url(#clip0_0_156)">
+<path id="Line" opacity="0.5" d="M-30.5083 91.5249C122.033 5.92543e-07 213.558 213.558 335.591 137.287C457.625 61.0166 518.641 183.05 610.166 122.033" stroke-width="3.05083" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_2" opacity="0.5" d="M381.354 -15.2542C350.845 122.033 503.387 183.05 457.624 305.083C427.116 396.608 518.641 457.625 610.166 442.37" stroke-width="3.05083" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_3" opacity="0.5" d="M-15.2542 350.845C91.5249 274.575 183.05 411.862 274.575 366.1C366.1 320.337 396.608 472.879 503.387 503.387" stroke-width="3.05083" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_4" opacity="0.5" d="M167.796 -30.5083C137.287 61.0166 45.7625 106.779 76.2708 198.304C106.779 289.829 4.76837e-07 320.337 -30.5083 305.083" stroke-width="3.05083" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_5" opacity="0.5" d="M610.166 244.066C518.641 228.812 488.133 320.337 549.149 381.354" stroke-width="3.05083" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+</g>
+<defs>
+<clipPath id="clip0_0_156">
+<rect width="572.031" height="488.133" fill="white"/>
+</clipPath>
+</defs>
+</svg>

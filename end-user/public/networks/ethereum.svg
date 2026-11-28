@@ -1,0 +1,18 @@
+<svg width="32" height="31.8966" viewBox="0 0 32 31.8966" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ETH" clip-path="url(#clip0_0_175)">
+<path id="Vector" d="M16 31.8966C24.8366 31.8966 32 24.7563 32 15.9483C32 7.14029 24.8366 0 16 0C7.16344 0 0 7.14029 0 15.9483C0 24.7563 7.16344 31.8966 16 31.8966Z" fill="#627EEA"/>
+<g id="Group">
+<path id="Vector_2" d="M16 3.98707V12.8284L23.497 16.1676L16 3.98707Z" fill="white" fill-opacity="0.602"/>
+<path id="Vector_3" d="M16.498 3.98707L9 16.1676L16.498 12.8284V3.98707Z" fill="white"/>
+<path id="Vector_4" d="M16 22.2797V28.2873L23.502 17.9418L16 22.2797Z" fill="white" fill-opacity="0.602"/>
+<path id="Vector_5" d="M16.498 28.2873V22.2787L9 17.9418L16.498 28.2873Z" fill="white"/>
+<path id="Vector_6" d="M16 20.6341L23.497 16.2952L16 12.958V20.6341Z" fill="white" fill-opacity="0.2"/>
+<path id="Vector_7" d="M9 16.2952L16.498 20.6341V12.958L9 16.2952Z" fill="white" fill-opacity="0.602"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_175">
+<rect width="32" height="31.8966" fill="white"/>
+</clipPath>
+</defs>
+</svg>

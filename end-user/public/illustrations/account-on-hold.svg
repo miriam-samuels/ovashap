@@ -1,0 +1,27 @@
+<svg width="59.668" height="69.215" viewBox="0 0 59.668 69.215" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="shadow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28.3471 66.1739) scale(26.2571 3.5439)"><stop stop-color="#3833FF" stop-opacity="0.22"/><stop offset="1" stop-color="#3833FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(43.5408 62.5256) scale(13.9608 4.29564)"><stop stop-color="#EF4444" stop-opacity="0.18"/><stop offset="1" stop-color="#EF4444" stop-opacity="0"/></radialGradient>
+<linearGradient id="receipt" x1="12.93" y1="0" x2="45.147" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.55" stop-color="#E6E5FF" stop-opacity="0.9"/><stop offset="1" stop-color="#C9C7FF" stop-opacity="0.95"/></linearGradient>
+<linearGradient id="header" x1="12.93" y1="0" x2="45.147" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#2E2ACC"/><stop offset="0.45" stop-color="#5551FF"/><stop offset="1" stop-color="#2A27B8"/></linearGradient>
+<linearGradient id="amount" x1="19.38" y1="0" x2="36.563" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#5551FF"/><stop offset="1" stop-color="#9F9DFF"/></linearGradient>
+<filter id="lift" x="5" y="2" width="48" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="2.148" stdDeviation="2.685" flood-color="#3833FF" flood-opacity="0.14"/></filter>
+<clipPath id="top"><rect x="12.93" y="5.6" width="32.217" height="9.665"/></clipPath>
+</defs>
+<g transform="translate(0.042 0.346)">
+<ellipse cx="28.3471" cy="66.1739" rx="26.2571" ry="3.5439" fill="url(#shadow)"/>
+<rect x="13.252" y="5.922" width="31.573" height="44.46" rx="4.511" fill="url(#receipt)" stroke="#FFFFFF" stroke-width="0.644" filter="url(#lift)"/>
+<rect x="12.93" y="5.6" width="32.217" height="19.33" rx="4.833" fill="url(#header)" clip-path="url(#top)"/>
+<rect x="21.52" y="8.18" width="15.035" height="1.933" rx="0.967" fill="#FFFFFF" fill-opacity="0.35"/>
+<rect x="19.38" y="20.64" width="19.33" height="2.363" rx="1.181" fill="#9F9DFF" fill-opacity="0.7"/>
+<rect x="19.38" y="26.01" width="13.961" height="2.363" rx="1.181" fill="#C9C7FF" fill-opacity="0.9"/>
+<rect x="19.38" y="31.92" width="17.183" height="3.437" rx="1.718" fill="url(#amount)"/>
+<rect x="19.38" y="38.9" width="10.739" height="2.363" rx="1.181" fill="#C9C7FF" fill-opacity="0.9"/>
+<rect x="15.19" y="17.42" width="1.289" height="23.626" rx="0.644" fill="#FFFFFF" fill-opacity="0.9"/>
+<ellipse cx="43.5408" cy="62.5256" rx="13.9608" ry="4.29564" fill="url(#glow)"/>
+<circle cx="42.46" cy="48.56" r="12.35" fill="#422006"/>
+<circle cx="42.46" cy="46.95" r="12.35" fill="#EAB308"/>
+<rect x="36.8" y="40.78" width="3.222" height="12.35" rx="1.611" fill="#FFFFFF"/>
+<rect x="44.902" y="40.78" width="3.222" height="12.35" rx="1.611" fill="#FFFFFF"/>
+</g>
+</svg>

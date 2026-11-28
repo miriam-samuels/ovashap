@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="262.5" height="224" viewBox="0 0 262.5 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Header pattern" clip-path="url(#clip0_0_431)">
+<path id="Line" opacity="0.5" d="M-14 42C56 -5.15423e-07 98 98 154 63C210 28 238 84 280 56" stroke-width="1.4" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_2" opacity="0.5" d="M175 -7C161 56 231 84 210 140C196 182 238 210 280 203" stroke-width="1.4" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_3" opacity="0.5" d="M-7 161C42 126 84 189 126 168C168 147 182 217 231 231" stroke-width="1.4" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_4" opacity="0.5" d="M77 -14C63 28 21 49 35 91C49 133 -2.38419e-07 147 -14 140" stroke-width="1.4" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+<path id="Line_5" opacity="0.5" d="M280 112C238 105 224 147 252 175" stroke-width="1.4" stroke-linecap="round" stroke="white" stroke-opacity="0.1"/>
+</g>
+<defs>
+<clipPath id="clip0_0_431">
+<rect width="262.5" height="224" fill="white"/>
+</clipPath>
+</defs>
+</svg>
