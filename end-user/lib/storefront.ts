@@ -4,7 +4,7 @@ import { cache } from "react";
 const API_URL = process.env.GRAPHQL_API_URL;
 export const MERCHANT_SLUG = process.env.NEXT_PUBLIC_MERCHANT_SLUG ?? "";
 
-const STOREFRONT_HOSTS = (process.env.STOREFRONT_HOSTS ?? "ovashap.app,localhost")
+const STOREFRONT_HOSTS = (process.env.STOREFRONT_HOSTS ?? "ovashap-user.netlify.app,ovashap.app,localhost")
   .split(",")
   .map((host) => host.trim().toLowerCase())
   .filter(Boolean);

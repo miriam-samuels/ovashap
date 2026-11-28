@@ -44,8 +44,8 @@ export const ROUTES = {
 } as const;
 
 export const WORKSPACE_URLS = {
-  customers: process.env.NEXT_PUBLIC_CUSTOMER_ADMIN_URL ?? "http://localhost:3000",
-  merchants: process.env.NEXT_PUBLIC_MERCHANT_APP_URL ?? "http://localhost:3002",
+  customers: process.env.NEXT_PUBLIC_CUSTOMER_ADMIN_URL ?? "https://ovashap-merchant.netlify.app",
+  merchants: process.env.NEXT_PUBLIC_MERCHANT_APP_URL ?? "https://ovashap-merchant.netlify.app",
 } as const;
 
 export function isActiveRoute(pathname: string, href: string) {

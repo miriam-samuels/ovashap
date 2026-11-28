@@ -23,7 +23,7 @@ export function CopySignupLink() {
         if (!link) return;
         try {
           const code = link.split('/').reverse()[0]
-          await navigator.clipboard.writeText(`localhost:3002/${code}`);
+          await navigator.clipboard.writeText(`https://ovashap-merchant.netlify.app/${code}`);
           setCopied(true);
         } catch {
           window.prompt("Copy the merchant signup link", link);

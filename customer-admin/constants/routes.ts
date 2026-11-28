@@ -44,5 +44,5 @@ export function isActiveRoute(pathname: string, href: string) {
 }
 
 export const WORKSPACE_URLS = {
-  merchants: process.env.NEXT_PUBLIC_MERCHANT_ADMIN_URL ?? "http://localhost:3001",
+  merchants: process.env.NEXT_PUBLIC_MERCHANT_ADMIN_URL ?? "https://ovashap-merchant-admin.netlify.app",
 } as const;
