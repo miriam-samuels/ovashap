@@ -34,6 +34,7 @@ function AlertForm({ settings, wallets }: { settings: AlertSettings | null; wall
   const [recipients, setRecipients] = useState(settings?.recipients ?? []);
   const [draft, setDraft] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [reason, setReason] = useState("");
   const [fiat, setFiat] = useState({
     lowNGN: shown(settings?.lowFiat.NGN),
     lowZAR: shown(settings?.lowFiat.ZAR),
@@ -45,10 +46,12 @@ function AlertForm({ settings, wallets }: { settings: AlertSettings | null; wall
     Object.fromEntries(wallets.map((w) => [w.id, shown(levelOf(w.id), CRYPTO_DECIMALS[w.coin])])),
   );
   const minor = (text: string) => (text.trim() ? decimalToUnits(text, 2) : null);
-  const submit = () =>
+  const submit = () => {
+    if (!reason.trim()) return;
     save.mutate(
       {
         version: settings?.version,
+        reason: reason.trim(),
         recipients,
         lowFiat: { NGN: minor(fiat.lowNGN), ZAR: minor(fiat.lowZAR) },
         largeWithdrawals: { NGN: minor(fiat.bigNGN), ZAR: minor(fiat.bigZAR) },
@@ -58,8 +61,14 @@ function AlertForm({ settings, wallets }: { settings: AlertSettings | null; wall
           return units ? [{ asset: w.coin, network, thresholdUnits: units }] : [];
         }),
       },
-      { onSuccess: () => setSaved(true) },
+      {
+        onSuccess: () => {
+          setReason("");
+          setSaved(true);
+        },
+      },
     );
+  };
   const field = (key: keyof typeof fiat) => ({ value: fiat[key], onChange: (event: React.ChangeEvent<HTMLInputElement>) => setFiat({ ...fiat, [key]: event.target.value }) });
 
   const add = () => {
@@ -146,12 +155,22 @@ function AlertForm({ settings, wallets }: { settings: AlertSettings | null; wall
         </div>
       </SectionCard>
 
+      <SectionCard title="Reason for this change" description="Saved with the change in the activity log." gap="sm">
+        <TextField
+          size="lg"
+          label="Reason"
+          placeholder="e.g. Raising the NGN alert level ahead of month-end payouts"
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+        />
+      </SectionCard>
+
       {save.error ? (
         <p role="alert" className="text-caption-md text-error-base">
           {save.error.message}
         </p>
       ) : null}
-      <Button type="submit" className="self-end" loading={save.isPending}>
+      <Button type="submit" className="self-end" loading={save.isPending} disabled={!reason.trim()}>
         Save alert levels
       </Button>
       <Toast open={saved} onOpenChange={setSaved} title="Alert levels saved" />

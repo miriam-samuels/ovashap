@@ -83,7 +83,7 @@ export function useProviderAlerts(): Record<Fiat, number | null> {
 
 export const useSetAlertSettings = () => {
   const queryClient = useQueryClient();
-  return useMutation<AlertSettings, APIError, Omit<AlertSettings, "version" | "updatedAt"> & { version?: number }>({
+  return useMutation<AlertSettings, APIError, Omit<AlertSettings, "version" | "updatedAt"> & { version?: number; reason: string }>({
     mutationFn: async ({ version, ...settings }) =>
       (await fetcher<{ setTreasuryAlertSettings: AlertSettings }>(SET_TREASURY_ALERT_SETTINGS_MUTATION, { input: { expectedVersion: version ?? 0, ...settings } }))
         .setTreasuryAlertSettings,
