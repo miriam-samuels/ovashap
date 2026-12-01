@@ -22,6 +22,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useKybAttempt, useMerchantKyb, useReviewKyb, useRevealKybIdentity } from "@/api/kyb/kyb";
 import { downloadPrivateFile, openPrivateFile, usePrivateFileUrl } from "@/api/private-files";
+import { Img } from "@/components/ui/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AdminReviewBadge, KybStatusBadge, ProviderBadge, SubmissionStatusBadge } from "@/components/kyb/kyb-badges";
 import { MerchantMark } from "@/components/transactions/cells";
@@ -80,7 +81,7 @@ function CertificatePreview({ s }: { s: BusinessSubmission }) {
       <iframe title={`${s.file} preview`} src={`${url}#toolbar=0&view=FitH`} className={cn(frame, "h-112.5 w-full border-0")} />
     ) : (
       <div className={frame}>
-        <img src={url} alt={`${s.file}, the uploaded CAC certificate`} className="max-h-112.5 w-full object-contain" />
+        <Img src={url} alt={`${s.file}, the uploaded CAC certificate`} className="max-h-112.5 min-h-60 w-full object-contain" />
       </div>
     );
   }

@@ -104,7 +104,8 @@ function paidToOf(a: ApiActivity, type: LedgerTransaction["type"]) {
 function toLedger(a: ApiActivity): LedgerTransaction | null {
   const type = typeOf(a);
   if (!type || !COINS.includes(a.asset)) return null;
-  const today = daysAgo(a.createdAt) === 0;
+  const ageDays = daysAgo(a.createdAt);
+  const today = ageDays === 0;
   const customer = a.audience === "CUSTOMER";
   return {
     id: a.id,
@@ -121,6 +122,7 @@ function toLedger(a: ApiActivity): LedgerTransaction | null {
     status: statusOf(a),
     time: today ? clockTime(a.createdAt) : relativeDay(a.createdAt),
     today,
+    ageDays,
     source: customer ? "Customer" : "Merchant",
     currency: a.toAsset && FIATS.includes(a.toAsset) ? (a.toAsset as "NGN" | "ZAR") : null,
   };

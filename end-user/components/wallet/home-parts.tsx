@@ -1,5 +1,5 @@
 import { Bell, Scroll } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";

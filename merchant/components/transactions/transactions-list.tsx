@@ -2,7 +2,7 @@
 
 import { shortId } from "@/lib/short-id";
 import { Export, MagnifyingGlass } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useTransactionDetail, useTransactions } from "@/api/transactions/transactions";

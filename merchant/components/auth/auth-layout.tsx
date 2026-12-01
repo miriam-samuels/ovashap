@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { MerchantBadge, Wordmark } from "@/components/brand/brand";
 import { AUTH_PITCH, COIN_PILE_STICKERS } from "@/content/auth";
 import { cn } from "@/lib/cn";

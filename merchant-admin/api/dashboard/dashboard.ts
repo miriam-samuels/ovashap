@@ -218,6 +218,24 @@ export const useAdminDashboard = (filter: DashboardFilter) =>
 
 const FIATS: readonly string[] = ["NGN", "ZAR"];
 
+function groupByCoin(rows: readonly ApiTreasury[]): WalletBalance[] {
+  const groups = new Map<Coin, { total: number; networks: string[] }>();
+  for (const r of rows) {
+    const coin = r.asset as Coin;
+    const group = groups.get(coin) ?? { total: 0, networks: [] };
+    group.total += unitsToNumber(r.spendableUnits, r.decimals);
+    group.networks.push(networkName(r.network));
+    groups.set(coin, group);
+  }
+  return [...groups].map(([coin, group]) => ({
+    id: coin.toLowerCase(),
+    coin,
+    network: group.networks.join(" · "),
+    amount: group.total.toLocaleString("en-US", { maximumFractionDigits: 4 }),
+    status: "ok" as const,
+  }));
+}
+
 export const useTreasury = () =>
   useQuery<ApiTreasury[], APIError, { providers: ProviderBalance[]; wallets: WalletBalance[] }>({
     queryKey: ["treasury"],
@@ -232,14 +250,6 @@ export const useTreasury = () =>
           status: "healthy" as const,
           alert: r.simulated ? "Simulated" : "",
         })),
-      wallets: rows
-        .filter((r) => isCoin(r.asset))
-        .map((r) => ({
-          id: `${r.asset}-${r.network}`.toLowerCase(),
-          coin: r.asset as Coin,
-          network: networkName(r.network),
-          amount: unitsToNumber(r.spendableUnits, r.decimals).toLocaleString("en-US", { maximumFractionDigits: 4 }),
-          status: "ok" as const,
-        })),
+      wallets: groupByCoin(rows.filter((r) => isCoin(r.asset))),
     }),
   });

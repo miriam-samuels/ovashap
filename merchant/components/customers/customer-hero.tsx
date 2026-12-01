@@ -2,7 +2,7 @@
 
 import type { Icon } from "@phosphor-icons/react";
 import { ArrowCounterClockwise, CalendarBlank, CaretLeft, Check, Envelope, Phone, Prohibit, X } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useChangeCustomerStatuses } from "@/api/customers/customers";

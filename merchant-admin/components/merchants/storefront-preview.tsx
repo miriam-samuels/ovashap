@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { useEffect, useRef, useState } from "react";
 import { MerchantLogo } from "@/components/ui/merchant-logo";
 import { cn } from "@/lib/cn";

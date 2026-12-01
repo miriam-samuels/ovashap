@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (

@@ -2,7 +2,7 @@
 
 import type { Icon } from "@phosphor-icons/react";
 import { CaretRight, ChartLineUp, CopySimple, Link as LinkIcon, Palette, X } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { CopyStoreLink } from "@/components/shell/copy-store-link";

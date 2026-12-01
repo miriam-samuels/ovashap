@@ -1,5 +1,5 @@
 import { PaperPlaneTilt } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 
 const ART = {
   success: <Image src="/illustrations/sale-success.svg" alt="" width={97} height={112} unoptimized className="h-28 w-24.25 select-none" />,

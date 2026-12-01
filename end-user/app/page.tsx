@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { HeaderPattern, MerchantBrand } from "@/components/access/merchant-brand";
 import { Button } from "@/components/ui/button";

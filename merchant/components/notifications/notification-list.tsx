@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { NotificationItem } from "@/components/notifications/notification-item";
 import { useNotifications } from "@/components/notifications/notifications-store";
 import { PageHeader } from "@/components/layout/page";

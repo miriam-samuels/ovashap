@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowsClockwise, ArrowUpRight, CaretRight } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import type { EarningsAction } from "@/components/earnings/earnings-flows";
 import { Badge } from "@/components/ui/badge";

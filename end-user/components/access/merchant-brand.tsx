@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { MerchantLogo } from "@/components/ui/merchant-logo";
 import { cn } from "@/lib/cn";
 import { useMerchant } from "@/components/providers/merchant-provider";

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { NETWORKS, type NetworkId } from "@/content/wallet";
 import { cn } from "@/lib/cn";
 

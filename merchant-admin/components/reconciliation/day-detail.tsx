@@ -27,6 +27,7 @@ import { Card, CardHeading } from "@/components/ui/card";
 import { DropdownSelect } from "@/components/ui/dropdown-select";
 import { FilterSheet } from "@/components/ui/filter-sheet";
 import { FilteredTable } from "@/components/ui/filtered-table";
+import { Form } from "@/components/ui/form";
 import { SelectField, TextArea } from "@/components/ui/form-controls";
 import { IconTile } from "@/components/ui/icon-tile";
 import { Stack } from "@/components/ui/stack";
@@ -155,60 +156,59 @@ function ExplainForm({ detail, onSubmit }: { detail: DayDetail; onSubmit: (input
   const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
 
+  const submit = () => {
+    if (!text.trim()) return;
+    setBusy(true);
+    setError(undefined);
+    onSubmit({ cause, text: text.trim(), file })
+      .catch((reason: Error) => setError(reason.message))
+      .finally(() => setBusy(false));
+  };
+
   return (
-    <Card className="gap-4 p-6">
-      <h2 className="text-label-lg font-semibold text-text-strong">Explain this difference</h2>
-      <SelectField
-        size="lg"
-        label="Cause"
-        value={cause}
-        onChange={(event) => setCause(event.target.value as Cause)}
-        options={CAUSES.map((value) => ({ value, label: value }))}
-      />
-      <TextArea
-        size="lg"
-        label="Explanation"
-        required
-        placeholder={detail.example}
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-      />
-      <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-bg-surface px-3.5 py-3 transition-colors focus-within:ring-2 focus-within:ring-primary-base hover:bg-bg-layer">
-        <input
-          type="file"
-          accept=".pdf,.csv,image/*"
-          className="sr-only"
-          onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+    <Form onSubmit={submit} busy={busy} className="contents">
+      <Card className="gap-4 p-6">
+        <h2 className="text-label-lg font-semibold text-text-strong">Explain this difference</h2>
+        <SelectField
+          size="lg"
+          label="Cause"
+          value={cause}
+          onChange={(event) => setCause(event.target.value as Cause)}
+          options={CAUSES.map((value) => ({ value, label: value }))}
         />
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-bg-layer text-text-sub">
-          <UploadSimple aria-hidden className="size-4.5" />
-        </span>
-        <Stack
-          title={file ? file.name : "Attach a statement"}
-          caption={file ? fileMeta(file) : detail.attachmentHint}
+        <TextArea
+          size="lg"
+          label="Explanation"
+          required
+          placeholder={detail.example}
+          value={text}
+          onChange={(event) => setText(event.target.value)}
         />
-      </label>
-      {error ? (
-        <p role="alert" className="text-caption-md text-error-base">
-          {error}
-        </p>
-      ) : null}
-      <Button
-        leadingIcon={Check}
-        block
-        disabled={!text.trim()}
-        loading={busy}
-        onClick={() => {
-          setBusy(true);
-          setError(undefined);
-          onSubmit({ cause, text: text.trim(), file })
-            .catch((reason: Error) => setError(reason.message))
-            .finally(() => setBusy(false));
-        }}
-      >
-        Mark as explained
-      </Button>
-    </Card>
+        <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-bg-surface px-3.5 py-3 transition-colors focus-within:ring-2 focus-within:ring-primary-base hover:bg-bg-layer">
+          <input
+            type="file"
+            accept=".pdf,.csv,image/*"
+            className="sr-only"
+            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+          />
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-bg-layer text-text-sub">
+            <UploadSimple aria-hidden className="size-4.5" />
+          </span>
+          <Stack
+            title={file ? file.name : "Attach a statement"}
+            caption={file ? fileMeta(file) : detail.attachmentHint}
+          />
+        </label>
+        {error ? (
+          <p role="alert" className="text-caption-md text-error-base">
+            {error}
+          </p>
+        ) : null}
+        <Button type="submit" leadingIcon={Check} block disabled={!text.trim()} loading={busy}>
+          Mark as explained
+        </Button>
+      </Card>
+    </Form>
   );
 }
 

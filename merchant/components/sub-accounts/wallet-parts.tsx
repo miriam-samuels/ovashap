@@ -2,7 +2,7 @@
 
 import type { Icon } from "@phosphor-icons/react";
 import { ArrowDownLeft, ArrowsLeftRight, ArrowUpRight, CaretRight, Clock, HandCoins, LockSimple } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

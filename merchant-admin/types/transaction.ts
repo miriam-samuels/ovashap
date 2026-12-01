@@ -7,6 +7,7 @@ export type LedgerTransaction = Omit<Transaction, "type" | "status"> & {
   status: LedgerStatus;
   time: string;
   today: boolean;
+  ageDays: number;
   source: "Customer" | "Merchant";
   currency: "NGN" | "ZAR" | null;
   key?: string;

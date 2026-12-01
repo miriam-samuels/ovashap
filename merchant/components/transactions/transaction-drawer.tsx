@@ -18,7 +18,7 @@ import {
   Wallet,
   XCircle,
 } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";

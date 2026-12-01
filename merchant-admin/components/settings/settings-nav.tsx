@@ -22,7 +22,7 @@ export function SettingsNav() {
   return (
     <Card asChild className="gap-1 p-3">
       <nav aria-label="Settings">
-        {SETTINGS_TABS.map((tab) => {
+        {SETTINGS_TABS.filter((tab) => !tab.hidden).map((tab) => {
           const href = ROUTES.settingsTab(tab.slug);
           const current = pathname === href;
           const TabIcon = ICONS[tab.slug];

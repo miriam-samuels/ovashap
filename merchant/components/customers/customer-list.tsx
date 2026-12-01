@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Export, X } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useChangeCustomerStatuses, useCustomerDirectory } from "@/api/customers/customers";

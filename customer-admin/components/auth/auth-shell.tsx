@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { OvashapLogo } from "@/components/brand/brand";
 
 export function AuthShell({ children }: { children: React.ReactNode }) {

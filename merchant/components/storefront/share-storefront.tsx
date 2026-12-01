@@ -1,7 +1,7 @@
 "use client";
 
 import { Copy, DownloadSimple, Globe, Link as LinkIcon, Megaphone } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import QRCode from "qrcode";
 import { useState } from "react";
 import { useStoreAddress, useStorefront } from "@/components/storefront/storefront-store";

@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/cn";
 
 type FrameProps = {

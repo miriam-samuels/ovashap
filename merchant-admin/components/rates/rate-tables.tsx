@@ -325,6 +325,16 @@ function MinimumsForm({ minimums }: { minimums: readonly { asset: Coin; amount: 
   const saved = Object.fromEntries(MINIMUM_COINS.map(({ coin }) => [coin, minimums.find((m) => m.asset === coin)?.amount ?? ""])) as Record<Coin, string>;
   const [values, setValues] = useState(saved);
   const dirty = MINIMUM_COINS.some(({ coin }) => values[coin] !== saved[coin]);
+  const submit = () => {
+    if (!dirty || save.isPending) return;
+    save.mutate(
+      MINIMUM_COINS.filter(({ coin }) => values[coin] !== saved[coin]).map(({ coin }) => ({
+        asset: coin,
+        amount: values[coin],
+        version: minimums.find((m) => m.asset === coin)?.version,
+      })),
+    );
+  };
 
   const input = (coin: Coin, className: string) => (
     <input
@@ -332,6 +342,11 @@ function MinimumsForm({ minimums }: { minimums: readonly { asset: Coin; amount: 
       inputMode="decimal"
       value={values[coin]}
       onChange={(event) => setValues({ ...values, [coin]: event.target.value })}
+      onKeyDown={(event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        submit();
+      }}
       className={cn(
         "h-10 rounded-lg px-3.5 text-paragraph-sm outline-none focus-visible:ring-2 focus-visible:ring-primary-base",
         values[coin] === saved[coin] ? "bg-bg-layer text-text-strong" : "bg-primary-mute text-primary-base",
@@ -382,18 +397,7 @@ function MinimumsForm({ minimums }: { minimums: readonly { asset: Coin; amount: 
               <Button hierarchy="neutral" onClick={() => setValues(saved)}>
                 Revert
               </Button>
-              <Button
-                disabled={save.isPending} loading={save.isPending}
-                onClick={() =>
-                  save.mutate(
-                    MINIMUM_COINS.filter(({ coin }) => values[coin] !== saved[coin]).map(({ coin }) => ({
-                      asset: coin,
-                      amount: values[coin],
-                      version: minimums.find((m) => m.asset === coin)?.version,
-                    })),
-                  )
-                }
-              >
+              <Button disabled={save.isPending} loading={save.isPending} onClick={submit}>
                 Save changes
               </Button>
             </div>

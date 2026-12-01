@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/cn";
 
 export type Rail = "NGN" | "ZAR" | "USDT";

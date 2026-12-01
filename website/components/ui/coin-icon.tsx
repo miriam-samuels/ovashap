@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/cn";
 import type { Coin } from "@/content/rates";
 import usdt from "@/public/coins/usdt.svg";

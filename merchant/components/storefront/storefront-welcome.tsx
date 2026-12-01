@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { BrowserBar } from "@/components/storefront/storefront-preview";
 import { MerchantLogo } from "@/components/ui/merchant-logo";
 import { cn } from "@/lib/cn";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock, Minus, Plus } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { useState } from "react";
 import { useProviderAlerts, useProviderStatement, useTreasuryBalances } from "@/api/treasury/treasury";
 import { useLedger } from "@/api/transactions/transactions";

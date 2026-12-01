@@ -1,6 +1,6 @@
 "use client";
 
-import { Buildings, ChatCircleDots, Check, Clock, Envelope, Palette, ShieldCheck, UploadSimple, WarningCircle } from "@phosphor-icons/react";
+import { Buildings, ChatCircleDots, Check, Envelope, Palette, ShieldCheck, UploadSimple, WarningCircle } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { useUploadLogo } from "@/api/onboarding/onboarding";
 import { useLiveAddress, useStorefront } from "@/components/storefront/storefront-store";
@@ -228,18 +228,15 @@ function Editor() {
         </SectionCard>
 
         <SectionCard icon={ChatCircleDots} tone="warning" title="Support" description="Shown to customers in the app and in emails." gap="lg">
-          <div className="flex flex-col gap-4">
-            <TextField
-              size="lg"
-              label="Support email"
-              type="email"
-              leadingIcon={Envelope}
-              value={draft.supportEmail}
-              onChange={edit("supportEmail")}
-              error={errors.supportEmail}
-            />
-            <TextField size="lg" label="Support reply-time text" optional leadingIcon={Clock} value={draft.replyTime} onChange={edit("replyTime")} />
-          </div>
+          <TextField
+            size="lg"
+            label="Support email"
+            type="email"
+            leadingIcon={Envelope}
+            value={draft.supportEmail}
+            onChange={edit("supportEmail")}
+            error={errors.supportEmail}
+          />
         </SectionCard>
       </div>
 

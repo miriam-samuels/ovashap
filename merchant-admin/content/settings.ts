@@ -1,10 +1,12 @@
-export const SETTINGS_TABS = [
+export const SETTINGS_TABS: readonly { slug: "" | "defaults" | "alerts" | "email-sender" | "security"; label: string; hidden?: boolean }[] = [
   { slug: "", label: "Merchant signup link" },
   { slug: "defaults", label: "Platform defaults" },
   { slug: "alerts", label: "Alert levels" },
-  { slug: "email-sender", label: "Email sender" },
+  { slug: "email-sender", label: "Email sender", hidden: true },
   { slug: "security", label: "Profile & security" },
-] as const;
+];
+
+export const isSettingsTabHidden = (slug: SettingsTabSlug) => SETTINGS_TABS.some((tab) => tab.slug === slug && tab.hidden);
 
 export type SettingsTabSlug = (typeof SETTINGS_TABS)[number]["slug"];
 

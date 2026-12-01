@@ -35,6 +35,9 @@ import { MerchantMark } from "@/components/transactions/cells";
 import { LEDGER_STATUS_TONE, transactionDate, transactionDetail } from "@/content/transactions";
 import { cn } from "@/lib/cn";
 import type { LedgerTransaction, TimelineIcon, TransactionDetail } from "@/types/transaction";
+import { truncateMiddle } from "@/lib/short-id";
+
+const LONG_VALUES = new Set(["Reference", "Transaction hash", "Address"]);
 
 const TIMELINE_ICON: Record<TimelineIcon, Icon> = {
   ok: CheckCircle,
@@ -217,8 +220,10 @@ function DrawerBody({ tx, shown, onClose }: { tx: LedgerTransaction | null; show
             <dl className="flex flex-col gap-3">
               {section.rows.map(([label, value]) => (
                 <div key={label} className="flex items-center gap-3">
-                  <dt className="min-w-0 flex-1 text-paragraph-sm text-text-sub">{label}</dt>
-                  <dd className="text-right text-label-sm font-semibold text-text-strong">{value}</dd>
+                  <dt className="shrink-0 text-paragraph-sm text-text-sub">{label}</dt>
+                  <dd title={value} className="min-w-0 flex-1 truncate text-right text-label-sm font-semibold text-text-strong">
+                    {LONG_VALUES.has(label) ? truncateMiddle(value) : value}
+                  </dd>
                 </div>
               ))}
             </dl>

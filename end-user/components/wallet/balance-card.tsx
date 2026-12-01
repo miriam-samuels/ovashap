@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, CaretDown, CaretUp, Eye, EyeClosed, HandCoins, PlusSquare } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { useState } from "react";
 import { CoinIcon } from "@/components/ui/coin-icon";

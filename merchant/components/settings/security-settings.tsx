@@ -1,7 +1,7 @@
 "use client";
 
 import { ChatText, Desktop, DeviceMobile, ShieldCheck, SignOut } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { useState } from "react";
 import { type ActiveSession, useActiveSessions, useChangePassword, useDisableTwoFactor, useRevokeSessions, sendDisableTwoFactorCode } from "@/api/settings/settings";
 import { TwoFactorDialog } from "@/components/sub-accounts/confirm-steps";

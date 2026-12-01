@@ -1,7 +1,7 @@
 "use client";
 
 import { CaretRight, Copy, Link as LinkIcon, SignOut } from "@phosphor-icons/react";
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";

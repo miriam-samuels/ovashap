@@ -13,6 +13,12 @@ import { TRANSACTION_FILTER_OPTIONS as OPTIONS } from "@/content/transactions";
 import { COIN_OPTIONS } from "@/lib/table-filters";
 import type { LedgerTransaction } from "@/types/transaction";
 
+const DATE_MATCH = {
+  any: () => true,
+  today: (tx: LedgerTransaction) => tx.ageDays === 0,
+  week: (tx: LedgerTransaction) => tx.ageDays < 7,
+} as const;
+
 function summary(tx: LedgerTransaction) {
   return tx.doneBy ? `${tx.merchant} · ${tx.doneBy} · ${tx.type}` : `${tx.merchant} · ${tx.type} · ${tx.coin}`;
 }
@@ -98,9 +104,9 @@ export function TransactionsTable({
             key: "date",
             label: "Date",
             options: OPTIONS.date,
-            initial: merchantTab ? "week" : "today",
+            initial: "week",
             clearable: true,
-            match: (tx, v) => v !== "today" || tx.today,
+            match: (tx, v) => DATE_MATCH[v as keyof typeof DATE_MATCH]?.(tx) ?? true,
           },
         ]}
         toggle={{ key: "disputed", label: "Disputed only", as: "chip", match: (tx) => tx.status === "Disputed" }}

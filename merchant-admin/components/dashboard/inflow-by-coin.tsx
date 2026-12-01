@@ -33,17 +33,21 @@ export function InflowByCoinCard({
       <CardHeading title={title} description={description} />
 
       {sources.length > 1 ? (
-      <div className="flex items-center justify-center gap-1.5 py-2">
-        <StepButton label="Previous source" onClick={() => step(-1)}>
-          <CaretLeft aria-hidden className="size-3" />
-        </StepButton>
-        <p aria-live="polite" className="text-caption-md font-medium text-text-sub">
-          {source.label}
-        </p>
-        <StepButton label="Next source" onClick={() => step(1)}>
-          <CaretRight aria-hidden className="size-3" />
-        </StepButton>
-      </div>
+        <div className="flex items-center justify-center gap-1.5 py-2">
+          <StepButton label="Previous source" onClick={() => step(-1)}>
+            <CaretLeft aria-hidden className="size-3" />
+          </StepButton>
+          <p aria-live="polite" className="grid text-center text-caption-md font-medium text-text-sub">
+            {sources.map((item, i) => (
+              <span key={item.label} className={cn("col-start-1 row-start-1", i !== index && "invisible")}>
+                {item.label}
+              </span>
+            ))}
+          </p>
+          <StepButton label="Next source" onClick={() => step(1)}>
+            <CaretRight aria-hidden className="size-3" />
+          </StepButton>
+        </div>
       ) : null}
 
       <div className="flex justify-center">
