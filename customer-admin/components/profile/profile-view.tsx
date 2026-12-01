@@ -7,6 +7,8 @@ import { ConsoleTabs, TableCard } from "@/components/ui/console-table";
 import { Form } from "@/components/ui/form";
 import { Toast } from "@/components/ui/toast";
 import { ROUTES } from "@/constants/routes";
+import { startTour } from "@/components/tour/tour-provider";
+import { TOUR_COPY } from "@/content/tour";
 import { PASSWORD_RULE, strongPassword } from "@/content/auth";
 import { LOCKED_EVENT, NOTIFICATION_EVENTS, PROFILE, type ProfileTab } from "@/content/profile";
 import { usePendingAction } from "@/hooks/use-pending-action";
@@ -26,7 +28,12 @@ export function ProfileView({ tab }: { tab: ProfileTab }) {
         ]}
       />
       <div className="p-5">
-        {tab === "general" ? <General onSaved={() => done("Profile saved")} /> : null}
+        {tab === "general" ? (
+          <div className="flex flex-col gap-8">
+            <General onSaved={() => done("Profile saved")} />
+            <ProductTour />
+          </div>
+        ) : null}
         {tab === "notifications" ? <Notifications onSaved={() => done("Notification settings saved")} /> : null}
         {tab === "password" ? <Password onSaved={() => done("Password updated", "You have been signed out on other browsers.")} /> : null}
       </div>
@@ -85,6 +92,17 @@ function General({ onSaved }: { onSaved: () => void }) {
         Save changes
       </ConsoleButton>
     </Form>
+  );
+}
+
+function ProductTour() {
+  return (
+    <section className="flex max-w-140 flex-col items-start gap-4 border-t border-stroke-soft pt-8">
+      <Heading title={TOUR_COPY.profile.title}>{TOUR_COPY.profile.body}</Heading>
+      <ConsoleButton hierarchy="secondary" size="lg" onClick={startTour}>
+        {TOUR_COPY.profile.action}
+      </ConsoleButton>
+    </section>
   );
 }
 

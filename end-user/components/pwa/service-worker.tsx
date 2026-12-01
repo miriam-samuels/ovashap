@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { listenForInstall } from "@/lib/install-prompt";
 
 export function ServiceWorker() {
   useEffect(() => {
+    listenForInstall();
     if (process.env.NODE_ENV !== "production") return;
     if (!("serviceWorker" in navigator)) return;
 

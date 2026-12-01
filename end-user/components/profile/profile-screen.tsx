@@ -6,6 +6,7 @@ import { useState } from "react";
 import { HeaderPattern } from "@/components/access/merchant-brand";
 import { useChats } from "@/components/chat/chat-store";
 import { MenuGroup, MenuRow } from "@/components/profile/menu";
+import { InstallAppRow } from "@/components/pwa/install-app";
 import { useLogout, useMe } from "@/api/auth/auth";
 import { nameOf } from "@/components/profile/profile-store";
 import { useWallet } from "@/components/wallet/wallet-store";
@@ -87,6 +88,7 @@ export function ProfileScreen({ signingOut = false }: { signingOut?: boolean }) 
         </MenuGroup>
         <MenuGroup>
           <MenuRow icon={ChatCircleDots} colour="warning" title="Help" description="My chats" count={unread} href={ROUTES.chats} />
+          <InstallAppRow />
           <MenuRow icon={FileText} colour="primary" title="Terms" description="Terms of Service and Privacy Policy" href={LEGAL_LINKS.terms} external />
         </MenuGroup>
         <MenuGroup>

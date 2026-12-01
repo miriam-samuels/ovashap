@@ -1,6 +1,6 @@
 # Ovashap frontend
 
-Four Next.js apps, each deployed on its own:
+Five Next.js apps, each deployed on its own:
 
 | App               | What it is                         | Dev URL               |
 | ----------------- | ---------------------------------- | --------------------- |
@@ -8,6 +8,7 @@ Four Next.js apps, each deployed on its own:
 | `merchant-admin/` | Admin console for merchants        | http://localhost:3001 |
 | `merchant/`       | Merchant portal                    | http://localhost:3002 |
 | `end-user/`       | End-user mobile app (installable PWA) | http://localhost:3003 |
+| `website/`        | Public marketing site              | http://localhost:3004 |
 
 Stack (same as `surd.frontend-main`): Next.js 16.3 · React 19.2 ·
 TypeScript · Tailwind CSS 4 · Radix · Hugeicons · GraphQL via
@@ -26,12 +27,12 @@ npm run build                # run before opening a PR
 npm run lint
 ```
 
-Each app gets its own port, so all four can run at once.
+Each app gets its own port, so all five can run at once.
 
 ## Deploying (Netlify)
 
 One Netlify site per app, with **Base directory** set to the app folder
-(`customer-admin`, `merchant-admin`, `merchant` or `end-user`). Each folder's
+(`customer-admin`, `merchant-admin`, `merchant`, `end-user` or `website`). Each folder's
 `netlify.toml` does the rest. The repo root has no app of its own.
 
 ## Layout of an app
